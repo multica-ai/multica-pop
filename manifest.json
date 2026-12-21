@@ -1,0 +1,234 @@
+{
+  "id": "pop",
+  "name": "Pop",
+  "description": "Warm paper canvas, ink outlines, hard offset shadows and customizable signal colors.",
+  "options": [
+    {
+      "id": "signal",
+      "type": "select",
+      "label": {
+        "en": "Signal color",
+        "zh-Hans": "信号色",
+        "zh-Hant": "信號色",
+        "ja": "シグナルカラー",
+        "ko": "시그널 색상",
+        "es": "Color de señal",
+        "fr": "Couleur signal",
+        "ru": "Сигнальный цвет"
+      },
+      "description": {
+        "en": "Primary buttons, selection and focus.",
+        "zh-Hans": "主按钮、选中项和焦点。",
+        "zh-Hant": "主按鈕、選取項目和焦點。",
+        "ja": "主要ボタン、選択項目、フォーカス。",
+        "ko": "기본 버튼, 선택 항목, 포커스.",
+        "es": "Botones principales, selección y foco.",
+        "fr": "Boutons principaux, sélection et focus.",
+        "ru": "Основные кнопки, выделение и фокус."
+      },
+      "default": "yellow",
+      "choices": [
+        {
+          "value": "yellow",
+          "label": {
+            "en": "Yellow",
+            "zh-Hans": "黄",
+            "zh-Hant": "黃",
+            "ja": "イエロー",
+            "ko": "노랑",
+            "es": "Amarillo",
+            "fr": "Jaune",
+            "ru": "Жёлтый"
+          },
+          "swatch": "oklch(0.9 0.17 98)"
+        },
+        {
+          "value": "mint",
+          "label": {
+            "en": "Mint",
+            "zh-Hans": "薄荷",
+            "zh-Hant": "薄荷",
+            "ja": "ミント",
+            "ko": "민트",
+            "es": "Menta",
+            "fr": "Menthe",
+            "ru": "Мятный"
+          },
+          "swatch": "oklch(0.87 0.12 165)"
+        },
+        {
+          "value": "sky",
+          "label": {
+            "en": "Sky",
+            "zh-Hans": "天蓝",
+            "zh-Hant": "天藍",
+            "ja": "スカイ",
+            "ko": "하늘",
+            "es": "Cielo",
+            "fr": "Ciel",
+            "ru": "Небесный"
+          },
+          "swatch": "oklch(0.83 0.1 230)"
+        },
+        {
+          "value": "coral",
+          "label": {
+            "en": "Coral",
+            "zh-Hans": "珊瑚",
+            "zh-Hant": "珊瑚",
+            "ja": "コーラル",
+            "ko": "코랄",
+            "es": "Coral",
+            "fr": "Corail",
+            "ru": "Коралловый"
+          },
+          "swatch": "oklch(0.8 0.13 30)"
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "type": "select",
+      "label": {
+        "en": "Frame",
+        "zh-Hans": "外框",
+        "zh-Hant": "外框",
+        "ja": "フレーム",
+        "ko": "프레임",
+        "es": "Marco",
+        "fr": "Cadre",
+        "ru": "Рамка"
+      },
+      "description": {
+        "en": "The frame around the page in light mode. Dark mode keeps it black.",
+        "zh-Hans": "浅色模式下页面四周的外框。深色模式始终为黑色。",
+        "zh-Hant": "淺色模式下頁面四周的外框。深色模式一律為黑色。",
+        "ja": "ライトモードでページを囲むフレーム。ダークモードでは常に黒です。",
+        "ko": "라이트 모드에서 페이지를 둘러싼 프레임입니다. 다크 모드에서는 항상 검은색입니다.",
+        "es": "El marco alrededor de la página en modo claro. En modo oscuro sigue siendo negro.",
+        "fr": "Le cadre autour de la page en mode clair. En mode sombre, il reste noir.",
+        "ru": "Рамка вокруг страницы в светлой теме. В тёмной теме она всегда чёрная."
+      },
+      "default": "paper",
+      "choices": [
+        {
+          "value": "paper",
+          "label": {
+            "en": "Paper",
+            "zh-Hans": "纸面",
+            "zh-Hant": "紙面",
+            "ja": "ペーパー",
+            "ko": "종이",
+            "es": "Papel",
+            "fr": "Papier",
+            "ru": "Бумага"
+          }
+        },
+        {
+          "value": "ink",
+          "label": {
+            "en": "Ink",
+            "zh-Hans": "墨黑",
+            "zh-Hant": "墨黑",
+            "ja": "インク",
+            "ko": "잉크",
+            "es": "Tinta",
+            "fr": "Encre",
+            "ru": "Чернила"
+          }
+        },
+        {
+          "value": "signal",
+          "label": {
+            "en": "Signal",
+            "zh-Hans": "信号色",
+            "zh-Hant": "信號色",
+            "ja": "シグナル",
+            "ko": "시그널",
+            "es": "Señal",
+            "fr": "Signal",
+            "ru": "Сигнал"
+          }
+        }
+      ]
+    },
+    {
+      "id": "offset-shadow",
+      "type": "toggle",
+      "label": {
+        "en": "Hard shadows",
+        "zh-Hans": "硬投影",
+        "zh-Hant": "硬投影",
+        "ja": "ハードシャドウ",
+        "ko": "하드 섀도",
+        "es": "Sombras duras",
+        "fr": "Ombres franches",
+        "ru": "Жёсткие тени"
+      },
+      "description": {
+        "en": "Primary buttons lift onto a solid offset shadow on hover.",
+        "zh-Hans": "悬停时主按钮浮起，露出实色投影。",
+        "zh-Hant": "滑過時主按鈕浮起，露出實色投影。",
+        "ja": "ホバー時に主要ボタンが浮き、ベタの影が出ます。",
+        "ko": "마우스를 올리면 기본 버튼이 떠오르며 단색 그림자가 생깁니다.",
+        "es": "Los botones principales se elevan sobre una sombra sólida al pasar el cursor.",
+        "fr": "Les boutons principaux se soulèvent sur une ombre pleine au survol.",
+        "ru": "При наведении основные кнопки приподнимаются над сплошной тенью."
+      },
+      "default": true
+    },
+    {
+      "id": "status-blocks",
+      "type": "toggle",
+      "label": {
+        "en": "Status blocks",
+        "zh-Hans": "状态色块",
+        "zh-Hant": "狀態色塊",
+        "ja": "ステータスブロック",
+        "ko": "상태 블록",
+        "es": "Bloques de estado",
+        "fr": "Blocs de statut",
+        "ru": "Блоки статусов"
+      },
+      "description": {
+        "en": "Group headers in issue lists fill with their status color.",
+        "zh-Hans": "列表按状态分组时，分组标题整块填色。",
+        "zh-Hant": "列表依狀態分組時，分組標題整塊填色。",
+        "ja": "課題リストのグループ見出しをステータス色で塗ります。",
+        "ko": "이슈 목록의 그룹 제목을 상태 색으로 채웁니다.",
+        "es": "Los encabezados de grupo se rellenan con el color de su estado.",
+        "fr": "Les en-têtes de groupe prennent la couleur de leur statut.",
+        "ru": "Заголовки групп окрашиваются в цвет своего статуса."
+      },
+      "default": true
+    },
+    {
+      "id": "outlined-chips",
+      "type": "toggle",
+      "label": {
+        "en": "Outlined labels",
+        "zh-Hans": "标签描边",
+        "zh-Hant": "標籤描邊",
+        "ja": "ラベルの枠線",
+        "ko": "라벨 테두리",
+        "es": "Etiquetas con contorno",
+        "fr": "Étiquettes contourées",
+        "ru": "Метки с обводкой"
+      },
+      "description": {
+        "en": "Label chips get an ink outline.",
+        "zh-Hans": "标签加一圈墨线。",
+        "zh-Hant": "標籤加一圈墨線。",
+        "ja": "ラベルに墨色の枠線を付けます。",
+        "ko": "라벨에 먹색 테두리를 둘러요.",
+        "es": "Las etiquetas llevan un contorno de tinta.",
+        "fr": "Les étiquettes reçoivent un contour encre.",
+        "ru": "Метки получают чернильную обводку."
+      },
+      "default": true
+    }
+  ],
+  "apiVersion": 1,
+  "author": "Multica",
+  "version": "1.0.0"
+}
