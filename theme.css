@@ -67,8 +67,9 @@
   --accent: oklch(0.945 0.014 95);
   --muted-foreground: oklch(0.44 0.012 95);
   --faint-foreground: oklch(0.56 0.012 95);
-  --border: oklch(0.145 0 0);
-  --input: oklch(0.145 0 0);
+  --border: oklch(0.145 0 0 / 24%);
+  --input: oklch(0.145 0 0 / 50%);
+  --pop-selection-edge: var(--surface-border);
   --ring: oklch(0.145 0 0);
   --sidebar: oklch(0.945 0.014 95);
   --sidebar-accent: oklch(0.91 0.02 95);
@@ -139,7 +140,8 @@
   --surface-hover: oklch(0.26 0 0);
   --surface-selected: oklch(0.32 0.06 98);
   --surface-border: oklch(0.92 0 0);
-  --surface-shadow: 2px 2px 0 oklch(0.92 0 0);
+  --surface-shadow: 2px 2px 0 oklch(0.49 0 0);
+  --board-card-border-color: oklch(0.59 0 0);
   --floating-shadow: 6px 6px 0 oklch(0.9 0.17 98);
   --menu-shadow: 4px 4px 0 oklch(0.9 0.17 98);
   --secondary: oklch(0.26 0 0);
@@ -147,8 +149,9 @@
   --accent: oklch(0.26 0 0);
   --muted-foreground: oklch(0.8 0 0);
   --faint-foreground: oklch(0.62 0 0);
-  --border: oklch(0.92 0 0);
-  --input: oklch(0.92 0 0);
+  --border: oklch(0.92 0 0 / 24%);
+  --input: oklch(0.92 0 0 / 48%);
+  --pop-selection-edge: var(--button-primary);
   --ring: oklch(0.9 0.17 98);
   --sidebar: oklch(0.2 0 0);
   --sidebar-accent: oklch(0.26 0 0);
@@ -193,8 +196,31 @@
 :root.theme-light[data-theme-option-frame="signal"] { --app-shell: var(--pop-signal, oklch(0.9 0.17 98)); }
 :root.theme-light[data-theme-option-frame="signal"] :is([data-mc="app-rail"], [data-mc="window-toolbar"], [data-mc="tab-bar"], [data-mc="bottom-bar"]) { --muted-foreground: oklch(0.28 0.02 95); --faint-foreground: oklch(0.38 0.02 95); --sidebar-accent: oklch(0.145 0 0); --sidebar-accent-foreground: var(--pop-signal, oklch(0.9 0.17 98)); --surface-hover: color-mix(in oklab, oklch(0.145 0 0) 12%, transparent); --ring: oklch(0.145 0 0); }
 
+/* Filled tabs otherwise tint the active label's background with the input
+   border in dark mode. Keep underline tabs and keyboard focus independent. */
+[data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-indicator"],
+[data-mc="segmented-toggle-indicator"],
+[data-mc="assignee-chip"][data-selected="true"] {
+  background-color: var(--surface-selected);
+  box-shadow: inset 0 0 0 1px var(--pop-selection-edge);
+}
+
+[data-mc="pill-button"] { border-color: var(--input); }
+
+/* Capture the solid button shadow before cards soften their dividers. */
+[data-mc="settings-page"] { --pop-button-shadow-color: var(--surface-border); }
+
+[data-mc="settings-page"] [data-slot="card"] {
+  border-color: var(--foreground);
+  --surface-border: var(--border);
+}
+
 /* Primary buttons lift onto a hard shadow on hover instead of darkening. */
-:root[data-theme-option-offset-shadow] [data-slot="button"][data-variant="default"]:not(:disabled):hover { background-color: var(--button-primary, var(--primary)); translate: -2px -2px; box-shadow: 3px 3px 0 var(--surface-border); }
+:root[data-theme-option-offset-shadow] [data-slot="button"][data-variant="default"]:not(:disabled):hover {
+  background-color: var(--button-primary, var(--primary));
+  translate: -2px -2px;
+  box-shadow: 3px 3px 0 var(--pop-button-shadow-color, var(--surface-border));
+}
 @media (prefers-reduced-motion: reduce) { :root[data-theme-option-offset-shadow] [data-slot="button"][data-variant="default"]:not(:disabled):hover { translate: none; } }
 
 /* Issue group headers become solid blocks per status; custom statuses stay neutral. */
