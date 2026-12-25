@@ -207,14 +207,20 @@
 
 [data-mc="pill-button"] { border-color: var(--input); }
 
-/* Keep the ink outline on the card, with quieter dividers inside it. */
+/* Capture the solid button shadow before cards soften their dividers. */
+[data-mc="settings-page"] { --pop-button-shadow-color: var(--surface-border); }
+
 [data-mc="settings-page"] [data-slot="card"] {
   border-color: var(--foreground);
   --surface-border: var(--border);
 }
 
 /* Primary buttons lift onto a hard shadow on hover instead of darkening. */
-:root[data-theme-option-offset-shadow] [data-slot="button"][data-variant="default"]:not(:disabled):hover { background-color: var(--button-primary, var(--primary)); translate: -2px -2px; box-shadow: 3px 3px 0 var(--surface-border); }
+:root[data-theme-option-offset-shadow] [data-slot="button"][data-variant="default"]:not(:disabled):hover {
+  background-color: var(--button-primary, var(--primary));
+  translate: -2px -2px;
+  box-shadow: 3px 3px 0 var(--pop-button-shadow-color, var(--surface-border));
+}
 @media (prefers-reduced-motion: reduce) { :root[data-theme-option-offset-shadow] [data-slot="button"][data-variant="default"]:not(:disabled):hover { translate: none; } }
 
 /* Issue group headers become solid blocks per status; custom statuses stay neutral. */
